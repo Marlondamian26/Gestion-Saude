@@ -217,7 +217,6 @@ export const platformTranslations = {
     emailInvalid: 'Insira um e-mail válido.',
     createAccount: 'Criar Conta',
     loginHere: 'Entre aqui',
-    createAccount: 'Criar Conta',
     register: 'Cadastrar',
     demo: 'Usar demo (admin)',
     loggingIn: 'Entrando...',
@@ -571,6 +570,109 @@ export const platformTranslations = {
     modalTermsTitle: 'Termos de Uso',
     modalPrivacyTitle: 'Política de Privacidade',
     acceptCheckboxLabel: 'Ao se cadastrar, declaro que li e aceito os Termos de Uso e a Política de Privacidade.',
+
+    // Home (vista pública de apresentação da plataforma)
+    home: {
+      pageTitle: 'Bem-vindo à Gestao-Saude',
+      logoAlt: 'Logotipo da plataforma Gestao-Saude',
+      nav: {
+        login: 'Aceder',
+        register: 'Criar conta',
+        promo: 'Site promocional'
+      },
+      hero: {
+        title: 'Gestão de saúde para toda a sua equipa',
+        subtitle: 'Plataforma para agendar consultas, gerir equipas e acompanhar pacientes com papéis e permissões.',
+        ctaPrimary: 'Aceder',
+        ctaSecondary: 'Criar conta'
+      },
+      features: {
+        title: 'Plataforma completa de gestão médica',
+        items: [
+          {
+            title: 'Agendamento de consultas',
+            description: 'Marque consultas por especialidade, profissional, data e hora, com lembretes automáticos.'
+          },
+          {
+            title: 'Papéis e permissões',
+            description: 'Quatro perfis — paciente, médico, enfermeiro e administrador — com acesso por função.'
+          },
+          {
+            title: 'Notificações em tempo real',
+            description: 'Avisos por SSE com fallback, in-app, email e WhatsApp/SMS quando configurados.'
+          },
+          {
+            title: 'Assistente de consultas',
+            description: 'Agende por meio de uma conversa guiada com o assistente virtual.'
+          },
+          {
+            title: 'Multi-idioma',
+            description: 'Interface disponível em português, espanhol e inglês.'
+          },
+          {
+            title: 'Temas claro, escuro e automático',
+            description: 'Adapte a plataforma à sua preferência visual ou ao sistema operacional.'
+          }
+        ]
+      },
+      roles: {
+        title: 'Quatro papéis, uma plataforma',
+        items: [
+          {
+            title: 'Paciente',
+            bullets: ['Marque e gerencie suas consultas', 'Acompanhe seu histórico médico', 'Receba lembretes de atendimento']
+          },
+          {
+            title: 'Médico',
+            bullets: ['Gerencie sua agenda de consultas', 'Acesse prontuários dos pacientes', 'Confirme ou cancele atendimentos']
+          },
+          {
+            title: 'Enfermeiro',
+            bullets: ['Registre sinais vitais e procedimentos', 'Controle pacientes do dia', 'Realize curações e coletas']
+          },
+          {
+            title: 'Administrador',
+            bullets: ['Gerencie usuários, médicos e enfermeiros', 'Supervisione consultas e especialidades', 'Acompanhe relatórios do sistema']
+          }
+        ]
+      },
+      how: {
+        title: 'Como funciona',
+        steps: [
+          {
+            title: 'Registe-se',
+            description: 'Crie sua conta escolhendo o papel de paciente.'
+          },
+          {
+            title: 'Agende sua consulta',
+            description: 'Escolha especialidade, profissional, data e hora — ou use o assistente conversacional.'
+          },
+          {
+            title: 'Receba lembretes',
+            description: 'Notificações in-app, email e WhatsApp/SMS (quando configurados) para não esquecer.'
+          }
+        ]
+      },
+      security: {
+        title: 'Segurança e privacidade',
+        bullets: [
+          'Autenticação JWT com token de atualização (refresh).',
+          'Permissões estritas por papel de usuário.',
+          'Senhas armazenadas com hash seguro.',
+          'Recuperação de senha com token de uso único.'
+        ]
+      },
+      footer: {
+        legalTerms: 'Termos de Uso',
+        legalPrivacy: 'Política de Privacidade',
+        promo: 'Conheça nossa clínica'
+      },
+      headerAria: 'Cabecera da plataforma',
+      navAria: 'Navegação de acesso'
+    },
+    loginLogoAlt: 'Logotipo Gestao-Saude',
+    loginBack: 'Voltar',
+    registroBack: 'Voltar'
 
   },
 
@@ -1202,6 +1304,109 @@ export const platformTranslations = {
     modalPrivacyTitle: 'Política de Privacidad',
     acceptCheckboxLabel: 'Al registrarme, declaro que he leído y acepto los Términos de Uso y la Política de Privacidad.',
 
+    // Home (vista pública de presentación de la plataforma)
+    home: {
+      pageTitle: 'Bienvenido a Gestao-Saude',
+      logoAlt: 'Logotipo de la plataforma Gestao-Saude',
+      nav: {
+        login: 'Acceder',
+        register: 'Crear cuenta',
+        promo: 'Sitio promocional'
+      },
+      hero: {
+        title: 'Gestión de salud para todo tu equipo',
+        subtitle: 'Plataforma para agendar citas, gestionar equipos y acompañar pacientes con roles y permisos.',
+        ctaPrimary: 'Acceder',
+        ctaSecondary: 'Crear cuenta'
+      },
+      features: {
+        title: 'Plataforma completa de gestión médica',
+        items: [
+          {
+            title: 'Agendamiento de citas',
+            description: 'Agenda citas por especialidad, profesional, fecha y hora, con recordatorios automáticos.'
+          },
+          {
+            title: 'Roles y permisos',
+            description: 'Cuatro perfiles — paciente, médico, enfermera y administrador — con acceso por función.'
+          },
+          {
+            title: 'Notificaciones en tiempo real',
+            description: 'Avisos por SSE con fallback, in-app, email y WhatsApp/SMS cuando están configurados.'
+          },
+          {
+            title: 'Asistente de citas',
+            description: 'Agenda mediante una conversación guiada con el asistente virtual.'
+          },
+          {
+            title: 'Multi-idioma',
+            description: 'Interfaz disponible en portugués, español e inglés.'
+          },
+          {
+            title: 'Temas claro, oscuro y automático',
+            description: 'Adapta la plataforma a tu preferencia visual o al sistema operativo.'
+          }
+        ]
+      },
+      roles: {
+        title: 'Cuatro roles, una plataforma',
+        items: [
+          {
+            title: 'Paciente',
+            bullets: ['Agenda y gestiona tus citas', 'Acompaña tu historial médico', 'Recibe recordatorios de atención']
+          },
+          {
+            title: 'Médico',
+            bullets: ['Gestiona tu agenda de citas', 'Accede a historiales de pacientes', 'Confirma o cancela atendimientos']
+          },
+          {
+            title: 'Enfermera',
+            bullets: ['Registra signos vitales y procedimientos', 'Controla pacientes del día', 'Realiza curaciones y tomas de muestra']
+          },
+          {
+            title: 'Administrador',
+            bullets: ['Gestiona usuarios, médicos y enfermeras', 'Supervisa citas y especialidades', 'Acompaña reportes del sistema']
+          }
+        ]
+      },
+      how: {
+        title: 'Cómo funciona',
+        steps: [
+          {
+            title: 'Regístrate',
+            description: 'Crea tu cuenta eligiendo el rol de paciente.'
+          },
+          {
+            title: 'Agenda tu cita',
+            description: 'Elige especialidad, médico, fecha y hora — o usa el asistente conversacional.'
+          },
+          {
+            title: 'Recibe recordatorios',
+            description: 'Notificaciones in-app, email y WhatsApp/SMS (cuando están configurados) para no olvidar.'
+          }
+        ]
+      },
+      security: {
+        title: 'Seguridad y privacidad',
+        bullets: [
+          'Autenticación JWT con token de actualización (refresh).',
+          'Permisos estrictos por rol de usuario.',
+          'Contraseñas almacenadas con hash seguro.',
+          'Recuperación de contraseña con token de un solo uso.'
+        ]
+      },
+      footer: {
+        legalTerms: 'Términos de Uso',
+        legalPrivacy: 'Política de Privacidad',
+        promo: 'Conoce nuestra clínica'
+      },
+      headerAria: 'Cabecera de la plataforma',
+      navAria: 'Navegación de acceso'
+    },
+    loginLogoAlt: 'Logotipo Gestao-Saude',
+    loginBack: 'Volver',
+    registroBack: 'Volver'
+
   },
 
   // English
@@ -1821,6 +2026,109 @@ export const platformTranslations = {
     modalTermsTitle: 'Terms of Use',
     modalPrivacyTitle: 'Privacy Policy',
     acceptCheckboxLabel: 'By registering, I declare that I have read and accept the Terms of Use and Privacy Policy.',
+
+    // Home (public presentation view of the platform)
+    home: {
+      pageTitle: 'Welcome to Gestao-Saude',
+      logoAlt: 'Gestao-Saude platform logo',
+      nav: {
+        login: 'Log in',
+        register: 'Create account',
+        promo: 'Promotional site'
+      },
+      hero: {
+        title: 'Health management for your whole team',
+        subtitle: 'Platform to schedule appointments, manage teams and follow up patients with roles and permissions.',
+        ctaPrimary: 'Log in',
+        ctaSecondary: 'Create account'
+      },
+      features: {
+        title: 'Complete medical management platform',
+        items: [
+          {
+            title: 'Appointment scheduling',
+            description: 'Schedule appointments by specialty, professional, date and time, with automatic reminders.'
+          },
+          {
+            title: 'Roles and permissions',
+            description: 'Four profiles — patient, doctor, nurse and administrator — with role-based access.'
+          },
+          {
+            title: 'Real-time notifications',
+            description: 'Alerts via SSE with fallback, in-app, email and WhatsApp/SMS when configured.'
+          },
+          {
+            title: 'Appointment assistant',
+            description: 'Schedule through a guided conversation with the virtual assistant.'
+          },
+          {
+            title: 'Multi-language',
+            description: 'Interface available in Portuguese, Spanish and English.'
+          },
+          {
+            title: 'Light, dark and automatic themes',
+            description: 'Adapt the platform to your visual preference or operating system.'
+          }
+        ]
+      },
+      roles: {
+        title: 'Four roles, one platform',
+        items: [
+          {
+            title: 'Patient',
+            bullets: ['Schedule and manage your appointments', 'Track your medical history', 'Receive care reminders']
+          },
+          {
+            title: 'Doctor',
+            bullets: ['Manage your appointment agenda', 'Access patient records', 'Confirm or cancel appointments']
+          },
+          {
+            title: 'Nurse',
+            bullets: ['Record vital signs and procedures', 'Track daily patients', 'Perform dressings and samples']
+          },
+          {
+            title: 'Administrator',
+            bullets: ['Manage users, doctors and nurses', 'Supervise appointments and specialties', 'Monitor system reports']
+          }
+        ]
+      },
+      how: {
+        title: 'How it works',
+        steps: [
+          {
+            title: 'Register',
+            description: 'Create your account choosing the patient role.'
+          },
+          {
+            title: 'Schedule your appointment',
+            description: 'Choose specialty, doctor, date and time — or use the conversational assistant.'
+          },
+          {
+            title: 'Receive reminders',
+            description: 'In-app, email and WhatsApp/SMS notifications (when configured) so you never miss one.'
+          }
+        ]
+      },
+      security: {
+        title: 'Security and privacy',
+        bullets: [
+          'JWT authentication with refresh token.',
+          'Strict role-based permissions.',
+          'Passwords stored with secure hash.',
+          'Password recovery with single-use token.'
+        ]
+      },
+      footer: {
+        legalTerms: 'Terms of Use',
+        legalPrivacy: 'Privacy Policy',
+        promo: 'Meet our clinic'
+      },
+      headerAria: 'Platform header',
+      navAria: 'Access navigation'
+    },
+    loginLogoAlt: 'Gestao-Saude logo',
+    loginBack: 'Back',
+    registroBack: 'Back'
 
     },
 

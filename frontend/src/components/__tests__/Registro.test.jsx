@@ -43,17 +43,19 @@ vi.mock('../../context/LanguageContext', () => ({
       registrationSuccess: 'Registro realizado con éxito',
       errorLoadingUser: 'No se pudo cargar el usuario',
       fixFormErrors: 'Corrige los errores del formulario',
+      registroBack: 'Volver',
     }[key] || key),
   }),
 }));
 
 import Registro from '../Registro';
 
-const renderRegistro = () => render(
-  <MemoryRouter>
-    <Registro />
-  </MemoryRouter>
-);
+const renderRegistro = (initialEntries) =>
+  render(
+    <MemoryRouter initialEntries={initialEntries || ['/registro']}>
+      <Registro />
+    </MemoryRouter>
+  );
 
 describe('Registro — aceptación legal', () => {
   beforeEach(() => {
@@ -114,3 +116,34 @@ describe('Registro — aceptación legal', () => {
     });
   });
 });
+
+describe('Registro — botón Volver (Home → Registro)', () => {
+  beforeEach(() => {
+    axiosPost.mockReset();
+    cargarUsuario.mockReset().mockResolvedValue({});
+    navigate.mockReset();
+    localStorage.clear();
+  });
+
+  it('no renderiza el botón Volver al llegar directo a /registro', () => {
+    renderRegistro();
+    expect(screen.queryByRole('button', { name: /Volver/i })).not.toBeInTheDocument();
+  });
+
+  it('renderiza el botón Volver si se accedió desde la Home (state)', () => {
+    renderRegistro([{ pathname: '/registro', state: { from: 'home' } }]);
+    expect(screen.getByRole('button', { name: /Volver/i })).toBeInTheDocument();
+  });
+
+  it('renderiza el botón Volver si se accedió desde la Home (?from=home)', () => {
+    renderRegistro(['/registro?from=home']);
+    expect(screen.getByRole('button', { name: /Volver/i })).toBeInTheDocument();
+  });
+
+  it('el botón Volver navega a /bienvenida', () => {
+    renderRegistro([{ pathname: '/registro', state: { from: 'home' } }]);
+    fireEvent.click(screen.getByRole('button', { name: /Volver/i }));
+    expect(navigate).toHaveBeenCalledWith('/bienvenida');
+  });
+});
+

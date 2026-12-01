@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 // use the shared axios instance for auth and token handling
 import axiosInstance from '../services/auth'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate, Link, useLocation } from 'react-router-dom'
 import { 
   FaUser, FaEnvelope, FaPhone, FaLock, FaEye, FaEyeSlash,
   FaCheckCircle, FaExclamationTriangle, FaSpinner, FaUserPlus
@@ -36,6 +36,12 @@ function Registro() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   
   const navigate = useNavigate()
+  const location = useLocation()
+
+  // Detecta si el usuario llegó a Registro desde la Home pública (state o query)
+  const cameFromHome =
+    location.state?.from === 'home' ||
+    new URLSearchParams(location.search).get('from') === 'home'
 
   // Validar fortaleza de contraseña
   const validatePasswordStrength = (password) => {
@@ -299,6 +305,16 @@ function Registro() {
   return (
     <div style={styles.container} className="fade-in-scale slide-in-top">
       <div style={styles.card}>
+        {cameFromHome && (
+          <button
+            type="button"
+            onClick={() => navigate('/bienvenida')}
+            style={styles.volverButton}
+            aria-label={t('registroBack') || 'Volver'}
+          >
+            ← {t('registroBack') || 'Volver'}
+          </button>
+        )}
         {/* Logo y título */}
         <div style={styles.header}>
           <FaUserPlus style={styles.headerIcon} />
@@ -624,7 +640,8 @@ const styles = {
     width: '100%',
     maxWidth: '500px',
     border: '1px solid var(--border-color)',
-    transition: 'transform 0.3s'
+    transition: 'transform 0.3s',
+    position: 'relative'
   },
   header: {
     textAlign: 'center',
@@ -634,6 +651,25 @@ const styles = {
     fontSize: '48px',
     color: 'var(--color-patient)',
     marginBottom: '10px'
+  },
+  volverButton: {
+    position: 'absolute',
+    top: '8px',
+    left: '8px',
+    zIndex: 10,
+    border: '1px solid var(--border-color)',
+    backgroundColor: 'var(--bg-secondary)',
+    color: 'var(--text-primary)',
+    padding: '6px 10px',
+    fontSize: '14px',
+    fontWeight: 600,
+    borderRadius: '6px',
+    cursor: 'pointer',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '6px',
+    minHeight: '44px',
+    transition: 'all 0.2s ease'
   },
   title: {
     color: 'var(--text-primary)',

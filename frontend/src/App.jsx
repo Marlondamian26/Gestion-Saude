@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import './index.css';
 import './App.css';
 import './styles/components-responsive.css';
+import './components/Home/Home.css';
 
 // Context — imports estáticos (pequeños, se usan en todas partes)
 import { ThemeProvider } from './context/ThemeContext';
@@ -32,6 +33,9 @@ const EnfermeriaDashboard = lazy(() => import('./components/EnfermeriaDashboard'
 const ChatIA = lazy(() => import('./components/chat/ChatIA'));
 const Terminos = lazy(() => import('./components/legal/LegalPage'));
 const Privacidad = lazy(() => import('./components/legal/LegalPage'));
+
+// [Home pública] Vista de presentación antes del login (ruta pública, sin autenticación)
+const Home = lazy(() => import('./components/Home/Home'));
 
 // Theme/Language toggles — usados en header, import estáticos
 import ThemeToggle from './components/ThemeToggle';
@@ -69,11 +73,11 @@ function PageLoader() {
   return <div className="page-loader">Cargando...</div>;
 }
 
-// [FASE 9 §9.2] Bootstrap: redirige a /login o /dashboard según sesión
+// [FASE 9 §9.2] Bootstrap: redirige a /bienvenida (no autenticado) o /dashboard (sesión)
 function Bootstrap() {
   const { user, loading } = useAuth();
   if (loading) return <PageLoader />;
-  return <Navigate to={user ? '/dashboard' : '/login'} replace />;
+  return <Navigate to={user ? '/dashboard' : '/bienvenida'} replace />;
 }
 
 function HeaderBar() {
@@ -95,6 +99,7 @@ function AppContent() {
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<Bootstrap />} />
+            <Route path="/bienvenida" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/registro" element={<Registro />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
@@ -108,7 +113,7 @@ function AppContent() {
             <Route path="/chat" element={<ChatIA />} />
             <Route path="/terminos" element={<Terminos type="terminos" />} />
             <Route path="/privacidad" element={<Privacidad type="privacidad" />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<Navigate to="/bienvenida" replace />} />
           </Routes>
           <ScrollManager />
         </Suspense>

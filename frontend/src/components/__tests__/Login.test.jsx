@@ -3,57 +3,65 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 
 const { login } = vi.hoisted(() => ({
-  login: vi.fn(),
+  login: vi.fn()
 }));
+const navigateMock = vi.fn();
 
 vi.mock('../../services/auth', () => ({
-  default: { login },
+  default: { login }
 }));
 
 vi.mock('../../context/AuthContext', () => ({
-  useAuth: () => ({ login }),
+  useAuth: () => ({ login })
 }));
 
 vi.mock('react-router-dom', async () => {
   const actual = await vi.importActual('react-router-dom');
   return {
     ...actual,
-    useNavigate: () => vi.fn(),
+    useNavigate: () => navigateMock
   };
 });
 
 vi.mock('../../context/LanguageContext', () => ({
   useLanguage: () => ({
-    t: (key) => ({
-      username: 'Usuario',
-      password: 'Contraseña',
-      usernameOrEmail: 'Usuario o correo',
-      enterPassword: 'Contraseña',
-      invalidCredentials: 'Credenciales invalidas',
-      login: 'Iniciar sesion',
-      loggingIn: 'Ingresando...',
-      forgotPassword: '¿Olvidaste tu contraseña?',
-      registerHere: 'Regístrate',
-      noAccount: '¿No tienes cuenta?',
-      termsLink: 'Terminos',
-      privacyLink: 'Privacidad',
-      legalLinksAria: 'Enlaces legales',
-      appSlogan: 'Gestion-Saude',
-    }[key] || key),
-  }),
+    t: (key) => {
+      const map = {
+        username: 'Usuario',
+        password: 'Contraseña',
+        usernameOrEmail: 'Usuario o correo',
+        enterPassword: 'Contraseña',
+        invalidCredentials: 'Credenciales invalidas',
+        login: 'Iniciar sesion',
+        loggingIn: 'Ingresando...',
+        forgotPassword: '¿Olvidaste tu contraseña?',
+        registerHere: 'Regístrate',
+        noAccount: '¿No tienes cuenta?',
+        termsLink: 'Terminos',
+        privacyLink: 'Privacidad',
+        legalLinksAria: 'Enlaces legales',
+        appSlogan: 'Gestion-Saude',
+        loginLogoAlt: 'Logotipo Gestao-Saude',
+        loginBack: 'Volver'
+      };
+      return map[key] || key;
+    }
+  })
 }));
 
 import Login from '../Login';
 
-const renderLogin = () => render(
-  <MemoryRouter>
-    <Login />
-  </MemoryRouter>
-);
+const renderLogin = (initialEntries) =>
+  render(
+    <MemoryRouter initialEntries={initialEntries || ['/login']}>
+      <Login />
+    </MemoryRouter>
+  );
 
 describe('Login — regresión accesibilidad y inputs (P0/P1)', () => {
   beforeEach(() => {
     login.mockReset();
+    navigateMock.mockClear();
     localStorage.clear();
   });
 
@@ -101,5 +109,40 @@ describe('Login — regresión accesibilidad y inputs (P0/P1)', () => {
     );
     fireEvent.change(username, { target: { value: 'usuario2' } });
     expect(screen.queryByText(/credenciales/i)).not.toBeInTheDocument();
+  });
+});
+
+describe('Login — botón Volver y logo (Home → Login)', () => {
+  beforeEach(() => {
+    navigateMock.mockClear();
+    localStorage.clear();
+  });
+
+  it('no renderiza el botón Volver al llegar directo a /login', () => {
+    renderLogin(['/login']);
+    expect(screen.queryByRole('button', { name: /Volver/i })).not.toBeInTheDocument();
+  });
+
+  it('renderiza el botón Volver si se accedió desde la Home (state)', () => {
+    renderLogin([{ pathname: '/login', state: { from: 'home' } }]);
+    expect(screen.getByRole('button', { name: /Volver/i })).toBeInTheDocument();
+  });
+
+  it('renderiza el botón Volver si se accedió desde la Home (?from=home)', () => {
+    renderLogin(['/login?from=home']);
+    expect(screen.getByRole('button', { name: /Volver/i })).toBeInTheDocument();
+  });
+
+  it('el botón Volver navega a /bienvenida', () => {
+    renderLogin([{ pathname: '/login', state: { from: 'home' } }]);
+    fireEvent.click(screen.getByRole('button', { name: /Volver/i }));
+    expect(navigateMock).toHaveBeenCalledWith('/bienvenida');
+  });
+
+  it('renderiza el logo2-platform y no renderiza el <h1> hardcodeado', () => {
+    renderLogin();
+    expect(screen.getByAltText('Logotipo Gestao-Saude')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument();
+    expect(screen.queryByText('Gestao-Saude')).not.toBeInTheDocument();
   });
 });

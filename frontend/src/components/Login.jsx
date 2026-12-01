@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react'
-// reuse the preconfigured axios instance for consistency
-import axiosInstance from '../services/auth'
-import { useNavigate, Link } from 'react-router-dom'
-import { APP_NAME, PRIVACY_URL, TERMS_URL } from '../config/constants'
+import { useNavigate, Link, useLocation } from 'react-router-dom'
+import { PRIVACY_URL, TERMS_URL } from '../config/constants'
 import { useAuth } from '../context/AuthContext'
 import { useLanguage } from '../context/LanguageContext'
+
+// TODO(logo): confirmar extensión real (.jpg vs .jpn)
+import logo2Platform from '../assets/logo2-platform.jng.png'
 
 function Login() {
   const { t } = useLanguage()
@@ -17,7 +18,13 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false)
   const [rememberMe, setRememberMe] = useState(false)
   const navigate = useNavigate()
+  const location = useLocation()
   const { login } = useAuth()
+
+  // Detecta si el usuario llegó a Login desde la Home pública (state o query)
+  const cameFromHome =
+    location.state?.from === 'home' ||
+    new URLSearchParams(location.search).get('from') === 'home'
 
   // Verificar si ya hay sesión activa solo al montar
   useEffect(() => {
@@ -26,38 +33,6 @@ function Login() {
       navigate('/dashboard')
     }
   }, [navigate])
-
-  // ===== FUNCIÓN DE DEMO =====
-  // El demo ahora usa el endpoint especial del backend
-  // Las credenciales se configuran en el backend via variables de entorno
-  // En el frontend, permitimos configurar via variables de entorno también
-  const DEMO_USERNAME = import.meta?.env?.VITE_DEMO_USERNAME || 'demo_patient';
-  const DEMO_PASSWORD = import.meta?.env?.VITE_DEMO_PASSWORD || 'demo1234';
-
-  const handleDemoAccess = async () => {
-    setLoading(true)
-    setError('')
-    
-    try {
-      // Intentar login con credenciales de demo
-      // Estas credenciales deben estar configuradas en el backend
-      // Si no están configuradas, el login fallará
-      await login(DEMO_USERNAME, DEMO_PASSWORD)
-      navigate('/dashboard', { replace: true })
-    } catch (err) {
-      console.error('Error en demo:', err)
-      if (err.response?.status === 401) {
-        setError(t('demoNotAvailable'))
-      } else if (err.response?.status === 403) {
-        setError(t('demoNoAccess'))
-      } else {
-        setError(t('serverConnectionError'))
-      }
-    } finally {
-      setLoading(false)
-    }
-  }
-  // ==========================
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -111,7 +86,25 @@ function Login() {
     <div style={styles.container} className="fade-in-up slide-in-bottom">
       <div style={styles.card}>
         <div style={styles.logoContainer}>
-          <h1 style={styles.title}>{APP_NAME}</h1>
+          {cameFromHome && (
+            <button
+              type="button"
+              onClick={() => navigate('/bienvenida')}
+              style={styles.volverButton}
+              aria-label={t('loginBack') || 'Volver'}
+            >
+              ← {t('loginBack') || 'Volver'}
+            </button>
+          )}
+          {/* Sustituye el <h1> hardcodeado por el logo de la plataforma */}
+          <img
+            src={logo2Platform}
+            alt={t('loginLogoAlt') || 'Logotipo Gestao-Saude'}
+            className="login__logo"
+            style={styles.loginLogo}
+            loading="eager"
+            decoding="async"
+          />
           <p style={styles.subtitle}>{t('appSlogan')}</p>
         </div>
 
@@ -237,13 +230,37 @@ const styles = {
   },
   logoContainer: {
     textAlign: 'center',
-    marginBottom: '30px'
+    marginBottom: '30px',
+    position: 'relative'
   },
   title: {
     color: 'var(--text-primary)',
     fontSize: '32px',
     margin: '0 0 5px 0',
     fontWeight: '700'
+  },
+  loginLogo: {
+    display: 'block',
+    margin: '0 auto 5px'
+  },
+  volverButton: {
+    position: 'absolute',
+    top: '8px',
+    left: '8px',
+    zIndex: 10,
+    border: '1px solid var(--border-color)',
+    backgroundColor: 'var(--bg-secondary)',
+    color: 'var(--text-primary)',
+    padding: '6px 10px',
+    fontSize: '14px',
+    fontWeight: 600,
+    borderRadius: '6px',
+    cursor: 'pointer',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '6px',
+    minHeight: '44px',
+    transition: 'all 0.2s ease'
   },
   subtitle: {
     color: 'var(--text-secondary)',
