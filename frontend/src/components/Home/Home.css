@@ -39,6 +39,7 @@
 
 /* ---------- Home ---------- */
 .home {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: var(--app-viewport-min-height, 100dvh);
@@ -57,89 +58,27 @@
   color: var(--color-patient-soft);
 }
 
-/* ---------- HomeHeader ---------- */
-.home-header {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-sticky);
+/* Controles flotantes (idioma, tema, sitio promocional) — reposicionados al eliminar el header */
+.home-floating-controls {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 50;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-2) var(--space-4);
-  gap: var(--space-3);
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-color);
-  flex-wrap: wrap;
-}
-
-.home-header__brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.home-header__logo {
-  height: 40px;
-  width: auto;
-  display: block;
-}
-
-.home-header__brand-text {
-  display: none;
-}
-
-.home-header__toggles {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-shrink: 0;
-}
-
-.home-header__ctas {
-  display: none;
-  align-items: center;
-  gap: var(--space-2);
-  margin-left: var(--space-3);
-}
-
-.home-header__btn {
-  border: none;
-  border-radius: var(--radius-md);
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.home-header__btn--secondary {
-  background: transparent;
-  color: var(--text-primary);
+  gap: 8px;
+  padding: 6px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-secondary) 80%, transparent);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border-color);
 }
 
-.home-header__btn--secondary:hover {
-  background: var(--bg-tertiary);
-  border-color: var(--color-patient);
-}
-
-.home-header__btn--primary {
-  background: var(--color-patient);
-  color: #ffffff;
-}
-
-.home-header__btn--primary:hover {
-  opacity: 0.9;
-  filter: brightness(1.1);
-}
-
-.home-header__btn:focus-visible {
-  outline: 2px solid var(--focus-ring, var(--color-primary));
-  outline-offset: 2px;
+@media (max-width: 480px) {
+  .home-floating-controls {
+    top: 8px;
+    right: 8px;
+    gap: 6px;
+  }
 }
 
 /* ---------- HomeHero ---------- */
@@ -162,8 +101,10 @@
 }
 
 .home-hero__logo-img {
-  width: 220px;
+  width: clamp(220px, 32vw, 320px);
   height: auto;
+  max-width: 100%;
+  object-fit: contain;
   display: block;
   margin: 0 auto;
   border-radius: var(--radius-lg);
@@ -588,15 +529,6 @@
 
 /* ---------- Responsive ---------- */
 @media (min-width: 768px) {
-  .home-header__ctas {
-    display: flex;
-  }
-  .home-header__brand-text {
-    display: inline;
-    font-size: var(--text-lg);
-    font-weight: 700;
-    color: var(--text-primary);
-  }
   .home-hero__ctas {
     flex-direction: row;
     justify-content: center;
@@ -606,19 +538,14 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .home-header {
-    padding: var(--space-2) var(--space-6);
-  }
-}
-
 /* ---------- Login / Registro logo ---------- */
 /* Definidos aquí para ser reutilizados por Login.jsx y Registro.jsx */
 .login__logo,
 .registro__logo {
   display: block;
-  margin: 0 auto var(--space-4);
-  width: 180px;
+  margin: 0 auto var(--space-3);
+  width: 100%;
+  max-width: 180px;
   height: auto;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
@@ -630,7 +557,6 @@
   .home-roles__card,
   .home-how__card,
   .home-security__card,
-  .home-header__btn,
   .home-hero__btn,
   .home-footer__promo {
     transition: none !important;

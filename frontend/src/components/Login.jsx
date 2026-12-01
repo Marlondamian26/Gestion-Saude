@@ -4,8 +4,8 @@ import { PRIVACY_URL, TERMS_URL } from '../config/constants'
 import { useAuth } from '../context/AuthContext'
 import { useLanguage } from '../context/LanguageContext'
 
-// TODO(logo): confirmar extensión real (.jpg vs .jpn)
-import logo2Platform from '../assets/logo2-platform.jng.png'
+// TODO(logo): extensión confirmada en disco → .jpn
+import logoPlatform from '../assets/logo-platform.jpn.png'
 
 function Login() {
   const { t } = useLanguage()
@@ -96,12 +96,13 @@ function Login() {
               ← {t('loginBack') || 'Volver'}
             </button>
           )}
-          {/* Sustituye el <h1> hardcodeado por el logo de la plataforma */}
+          {/* Logo de la plataforma (sustituye el <h1> hardcodeado) */}
           <img
-            src={logo2Platform}
-            alt={t('loginLogoAlt') || 'Logotipo Gestao-Saude'}
+            src={logoPlatform}
+            alt={t('loginLogoAlt')}
             className="login__logo"
-            style={styles.loginLogo}
+            width="180"
+            height="180"
             loading="eager"
             decoding="async"
           />
@@ -232,16 +233,6 @@ const styles = {
     textAlign: 'center',
     marginBottom: '30px',
     position: 'relative'
-  },
-  title: {
-    color: 'var(--text-primary)',
-    fontSize: '32px',
-    margin: '0 0 5px 0',
-    fontWeight: '700'
-  },
-  loginLogo: {
-    display: 'block',
-    margin: '0 auto 5px'
   },
   volverButton: {
     position: 'absolute',

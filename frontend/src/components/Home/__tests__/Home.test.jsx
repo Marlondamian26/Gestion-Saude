@@ -24,10 +24,12 @@ vi.mock('../../../context/LanguageContext', () => ({
       const map = {
         'home.pageTitle': 'Bem-vindo à Gestao-Saude',
         'home.logoAlt': 'Logotipo da plataforma Gestao-Saude',
-        'home.nav.login': 'Aceder',
-        'home.nav.register': 'Criar conta',
-        'home.nav.promo': 'Site promocional',
         'home.skipLink': 'Saltar ao conteúdo',
+        'home.floatingControlsAria': 'Controles da plataforma',
+        'home.hero.title': 'Gestão médica digital para a sua clínica',
+        'home.hero.subtitle': 'Agende consultas, organize a equipe.',
+        'home.hero.ctaPrimary': 'Entrar na plataforma',
+        'home.hero.ctaSecondary': 'Criar conta',
         'changeLanguage': 'Mudar Idioma',
         'viewPromoSite': 'Ver sitio promocional',
         'loginBack': 'Voltar',
@@ -92,8 +94,7 @@ describe('Home — vista pública de presentación', () => {
 
   it('el CTA "Acceder" navega a /login con state.from = home', () => {
     renderHome();
-    const acceder = screen.getAllByRole('button', { name: /Aceder/ })[0];
-    fireEvent.click(acceder);
+    fireEvent.click(screen.getByRole('button', { name: /Entrar na plataforma/ }));
     expect(navigateMock).toHaveBeenCalledWith('/login?from=home', {
       state: { from: 'home' }
     });
@@ -101,30 +102,38 @@ describe('Home — vista pública de presentación', () => {
 
   it('el CTA "Crear cuenta" navega a /registro con state.from = home', () => {
     renderHome();
-    const crear = screen.getAllByRole('button', { name: /Criar conta/ })[0];
-    fireEvent.click(crear);
+    fireEvent.click(screen.getByRole('button', { name: /Criar conta/ }));
     expect(navigateMock).toHaveBeenCalledWith('/registro?from=home', {
       state: { from: 'home' }
     });
   });
 
-  it('renderiza los toggles de idioma, tema y promocional en el header', () => {
+  it('renderiza los tres toggles dentro de .home-floating-controls (posición fija)', () => {
     renderHome();
-    expect(
-      screen.getByRole('button', { name: 'Mudar Idioma' })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: /Cambiar a modo oscuro/ })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: /Ver sitio promocional/i })
-    ).toBeInTheDocument();
+    const controls = screen.getByTestId('home-floating-controls');
+    expect(controls).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mudar Idioma' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Cambiar a modo oscuro/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Ver sitio promocional/i })).toBeInTheDocument();
   });
 
-  it('renderiza el logo de la plataforma con alt traducido', () => {
+  it('no renderiza el header .home-header ni role="banner"', () => {
     renderHome();
-    expect(
-      screen.getAllByAltText('Logotipo da plataforma Gestao-Saude')
-    ).toHaveLength(2); // header + hero
+    expect(document.querySelector('.home-header')).toBeNull();
+    expect(screen.queryByRole('banner')).not.toBeInTheDocument();
+  });
+
+  it('renderiza el logo del hero con alt traducido y dimensiones 280x280', () => {
+    renderHome();
+    const img = screen.getByAltText('Logotipo da plataforma Gestao-Saude');
+    expect(img).toBeInTheDocument();
+    expect(img).toHaveAttribute('width', '280');
+    expect(img).toHaveAttribute('height', '280');
+  });
+
+  it('renderiza el h1 del hero con el título traducido real, no la clave', () => {
+    renderHome();
+    expect(screen.getByText('Gestão médica digital para a sua clínica')).toBeInTheDocument();
+    expect(screen.queryByText('home.hero.title')).not.toBeInTheDocument();
   });
 });

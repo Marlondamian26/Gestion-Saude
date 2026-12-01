@@ -139,9 +139,12 @@ describe('Login — botón Volver y logo (Home → Login)', () => {
     expect(navigateMock).toHaveBeenCalledWith('/bienvenida');
   });
 
-  it('renderiza el logo2-platform y no renderiza el <h1> hardcodeado', () => {
+  it('renderiza el logo-platform con alt traducido y sin <h1> hardcodeado', () => {
     renderLogin();
-    expect(screen.getByAltText('Logotipo Gestao-Saude')).toBeInTheDocument();
+    const img = screen.getByAltText('Logotipo Gestao-Saude');
+    expect(img).toBeInTheDocument();
+    expect(img.getAttribute('src')).toContain('logo-platform');
+    expect(img.getAttribute('src')).not.toContain('logo2-platform');
     expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument();
     expect(screen.queryByText('Gestao-Saude')).not.toBeInTheDocument();
   });

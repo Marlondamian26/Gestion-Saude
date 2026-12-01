@@ -30,10 +30,16 @@ export const LanguageProvider = ({ children }) => {
     htmlElement.lang = langMap[language] || 'pt-BR';
   }, [language]);
 
+  const resolvePath = (obj, path) =>
+    path.split('.').reduce(
+      (acc, key) => (acc && typeof acc === 'object' && key in acc ? acc[key] : undefined),
+      obj
+    );
+
   const t = (key, params = {}) => {
     const langTranslations = translations[language] || translations.pt;
-    let text = langTranslations[key] || translations.pt[key] || key;
-    Object.keys(params).forEach(param => {
+    let text = resolvePath(langTranslations, key) ?? resolvePath(translations.pt, key) ?? key;
+    Object.keys(params).forEach((param) => {
       text = text.replace(new RegExp(`\\{${param}\\}`, 'g'), params[param]);
     });
     return text;

@@ -30,8 +30,8 @@ function HomeHero() {
             src={logoPlatform}
             alt={t('home.logoAlt')}
             className="home-hero__logo-img"
-            width="220"
-            height="220"
+            width="280"
+            height="280"
             loading="eager"
             decoding="async"
           />

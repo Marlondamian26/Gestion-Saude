@@ -575,19 +575,15 @@ export const platformTranslations = {
     home: {
       pageTitle: 'Bem-vindo à Gestao-Saude',
       logoAlt: 'Logotipo da plataforma Gestao-Saude',
-      nav: {
-        login: 'Aceder',
-        register: 'Criar conta',
-        promo: 'Site promocional'
-      },
+      skipLink: 'Saltar ao conteúdo',
       hero: {
-        title: 'Gestão de saúde para toda a sua equipa',
-        subtitle: 'Plataforma para agendar consultas, gerir equipas e acompanhar pacientes com papéis e permissões.',
-        ctaPrimary: 'Aceder',
+        title: 'Gestão médica digital para a sua clínica',
+        subtitle: 'Agende consultas, organize a equipe e acompanhe tudo em um só lugar — com lembretes automáticos e um assistente de consultas.',
+        ctaPrimary: 'Entrar na plataforma',
         ctaSecondary: 'Criar conta'
       },
       features: {
-        title: 'Plataforma completa de gestão médica',
+        title: 'Funcionalidades da plataforma',
         items: [
           {
             title: 'Agendamento de consultas',
@@ -616,7 +612,7 @@ export const platformTranslations = {
         ]
       },
       roles: {
-        title: 'Quatro papéis, uma plataforma',
+        title: 'Papéis e permissões',
         items: [
           {
             title: 'Paciente',
@@ -663,12 +659,11 @@ export const platformTranslations = {
         ]
       },
       footer: {
-        legalTerms: 'Termos de Uso',
-        legalPrivacy: 'Política de Privacidade',
+        legalTerms: 'Termos de uso',
+        legalPrivacy: 'Política de privacidade',
         promo: 'Conheça nossa clínica'
       },
-      headerAria: 'Cabecera da plataforma',
-      navAria: 'Navegação de acesso'
+      floatingControlsAria: 'Controles da plataforma'
     },
     loginLogoAlt: 'Logotipo Gestao-Saude',
     loginBack: 'Voltar',
@@ -1308,19 +1303,15 @@ export const platformTranslations = {
     home: {
       pageTitle: 'Bienvenido a Gestao-Saude',
       logoAlt: 'Logotipo de la plataforma Gestao-Saude',
-      nav: {
-        login: 'Acceder',
-        register: 'Crear cuenta',
-        promo: 'Sitio promocional'
-      },
+      skipLink: 'Saltar al contenido',
       hero: {
-        title: 'Gestión de salud para todo tu equipo',
-        subtitle: 'Plataforma para agendar citas, gestionar equipos y acompañar pacientes con roles y permisos.',
-        ctaPrimary: 'Acceder',
+        title: 'Gestión médica digital para tu clínica',
+        subtitle: 'Agenda citas, organiza al equipo y acompaña todo en un solo lugar — con recordatorios automáticos y un asistente de citas.',
+        ctaPrimary: 'Acceder a la plataforma',
         ctaSecondary: 'Crear cuenta'
       },
       features: {
-        title: 'Plataforma completa de gestión médica',
+        title: 'Funcionalidades de la plataforma',
         items: [
           {
             title: 'Agendamiento de citas',
@@ -1349,7 +1340,7 @@ export const platformTranslations = {
         ]
       },
       roles: {
-        title: 'Cuatro roles, una plataforma',
+        title: 'Roles y permisos',
         items: [
           {
             title: 'Paciente',
@@ -1396,12 +1387,11 @@ export const platformTranslations = {
         ]
       },
       footer: {
-        legalTerms: 'Términos de Uso',
-        legalPrivacy: 'Política de Privacidad',
+        legalTerms: 'Términos de uso',
+        legalPrivacy: 'Política de privacidad',
         promo: 'Conoce nuestra clínica'
       },
-      headerAria: 'Cabecera de la plataforma',
-      navAria: 'Navegación de acceso'
+      floatingControlsAria: 'Controles de la plataforma'
     },
     loginLogoAlt: 'Logotipo Gestao-Saude',
     loginBack: 'Volver',
@@ -2031,19 +2021,15 @@ export const platformTranslations = {
     home: {
       pageTitle: 'Welcome to Gestao-Saude',
       logoAlt: 'Gestao-Saude platform logo',
-      nav: {
-        login: 'Log in',
-        register: 'Create account',
-        promo: 'Promotional site'
-      },
+      skipLink: 'Skip to content',
       hero: {
-        title: 'Health management for your whole team',
-        subtitle: 'Platform to schedule appointments, manage teams and follow up patients with roles and permissions.',
-        ctaPrimary: 'Log in',
+        title: 'Digital medical management for your clinic',
+        subtitle: 'Schedule appointments, organize your team and track everything in one place — with automatic reminders and an appointment assistant.',
+        ctaPrimary: 'Sign in to the platform',
         ctaSecondary: 'Create account'
       },
       features: {
-        title: 'Complete medical management platform',
+        title: 'Platform features',
         items: [
           {
             title: 'Appointment scheduling',
@@ -2072,7 +2058,7 @@ export const platformTranslations = {
         ]
       },
       roles: {
-        title: 'Four roles, one platform',
+        title: 'Roles and permissions',
         items: [
           {
             title: 'Patient',
@@ -2119,17 +2105,15 @@ export const platformTranslations = {
         ]
       },
       footer: {
-        legalTerms: 'Terms of Use',
-        legalPrivacy: 'Privacy Policy',
-        promo: 'Meet our clinic'
+        legalTerms: 'Terms of use',
+        legalPrivacy: 'Privacy policy',
+        promo: 'Visit our clinic'
       },
-      headerAria: 'Platform header',
-      navAria: 'Access navigation'
+      floatingControlsAria: 'Platform controls'
     },
     loginLogoAlt: 'Gestao-Saude logo',
     loginBack: 'Back',
     registroBack: 'Back'
-
     },
 
   // Sitio Promocional Translations

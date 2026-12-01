@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useLanguage } from '../../context/LanguageContext'
 
-import HomeHeader from './HomeHeader'
+import HomeFloatingControls from './HomeFloatingControls'
 import HomeHero from './HomeHero'
 import HomeFeatures from './HomeFeatures'
 import HomeRoles from './HomeRoles'
@@ -11,7 +11,7 @@ import HomeHowItWorks from './HomeHowItWorks'
 import HomeSecurity from './HomeSecurity'
 import HomeFooter from './HomeFooter'
 
-// TODO(logo): confirmar extensión real (.jpg vs .jpn)
+// TODO(logo): extensión confirmada en disco → .jpn
 import logoPlatform from '../../assets/logo-platform.jpn.png'
 
 export const HOME_PATH = '/bienvenida'
@@ -41,7 +41,7 @@ function Home() {
       <a href="#home-main" className="skip-link">
         {t('home.skipLink') || 'Saltar al contenido'}
       </a>
-      <HomeHeader logoPlatform={logoPlatform} />
+      <HomeFloatingControls />
       <HomeHero logoPlatform={logoPlatform} />
       <HomeFeatures />
       <HomeRoles />
