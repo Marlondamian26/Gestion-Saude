@@ -25,18 +25,17 @@ vi.mock('../../../context/LanguageContext', () => ({
         'home.pageTitle': 'Bem-vindo à Gestao-Saude',
         'home.logoAlt': 'Logotipo da plataforma Gestao-Saude',
         'home.skipLink': 'Saltar ao conteúdo',
-        'home.floatingControlsAria': 'Controles da plataforma',
         'home.hero.title': 'Gestão médica digital para a sua clínica',
         'home.hero.subtitle': 'Agende consultas, organize a equipe.',
         'home.hero.ctaPrimary': 'Entrar na plataforma',
         'home.hero.ctaSecondary': 'Criar conta',
-        'changeLanguage': 'Mudar Idioma',
-        'viewPromoSite': 'Ver sitio promocional',
-        'loginBack': 'Voltar',
-        'registroBack': 'Voltar',
-        'legalLinksAria': 'Links legais',
+        'footer.promo': 'Conheça nossa clínica',
+        'privacyLink': 'Política de Privacidade',
         'termsLink': 'Termos de Uso',
-        'privacyLink': 'Política de Privacidade'
+        'legalLinksAria': 'Links legais',
+        'changeLanguage': 'Mudar Idioma',
+        'loginBack': 'Voltar',
+        'registroBack': 'Voltar'
       };
       return map[key] || key;
     }
@@ -108,19 +107,16 @@ describe('Home — vista pública de presentación', () => {
     });
   });
 
-  it('renderiza los tres toggles dentro de .home-floating-controls (posición fija)', () => {
+  it('renderiza el footer general de la plataforma (Footer), no un footer propio de la Home', () => {
     renderHome();
-    const controls = screen.getByTestId('home-floating-controls');
-    expect(controls).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Mudar Idioma' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Cambiar a modo oscuro/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Ver sitio promocional/i })).toBeInTheDocument();
+    expect(screen.getByText('Conheça nossa clínica')).toBeInTheDocument();
+    expect(document.querySelector('.home-footer')).toBeNull();
   });
 
-  it('no renderiza el header .home-header ni role="banner"', () => {
+  it('no renderiza el footer específico de la Home (.home-footer)', () => {
     renderHome();
-    expect(document.querySelector('.home-header')).toBeNull();
-    expect(screen.queryByRole('banner')).not.toBeInTheDocument();
+    expect(document.querySelector('.home-footer')).toBeNull();
+    expect(document.querySelector('.home-footer__promo')).toBeNull();
   });
 
   it('renderiza el logo del hero con alt traducido y dimensiones 280x280', () => {

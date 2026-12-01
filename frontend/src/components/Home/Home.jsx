@@ -3,13 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useLanguage } from '../../context/LanguageContext'
 
-import HomeFloatingControls from './HomeFloatingControls'
+import Footer from '../Footer'
 import HomeHero from './HomeHero'
 import HomeFeatures from './HomeFeatures'
 import HomeRoles from './HomeRoles'
 import HomeHowItWorks from './HomeHowItWorks'
 import HomeSecurity from './HomeSecurity'
-import HomeFooter from './HomeFooter'
 
 // TODO(logo): extensión confirmada en disco → .jpn
 import logoPlatform from '../../assets/logo-platform.jpn.png'
@@ -41,13 +40,12 @@ function Home() {
       <a href="#home-main" className="skip-link">
         {t('home.skipLink') || 'Saltar al contenido'}
       </a>
-      <HomeFloatingControls />
       <HomeHero logoPlatform={logoPlatform} />
       <HomeFeatures />
       <HomeRoles />
       <HomeHowItWorks />
       <HomeSecurity />
-      <HomeFooter />
+      <Footer />
     </main>
   )
 }

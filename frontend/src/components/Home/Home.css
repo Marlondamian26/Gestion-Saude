@@ -57,30 +57,6 @@
 .home a:hover {
   color: var(--color-patient-soft);
 }
-
-/* Controles flotantes (idioma, tema, sitio promocional) — reposicionados al eliminar el header */
-.home-floating-controls {
-  position: fixed;
-  top: 12px;
-  right: 12px;
-  z-index: 50;
-  display: flex;
-  gap: 8px;
-  padding: 6px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--bg-secondary) 80%, transparent);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border-color);
-}
-
-@media (max-width: 480px) {
-  .home-floating-controls {
-    top: 8px;
-    right: 8px;
-    gap: 6px;
-  }
-}
-
 /* ---------- HomeHero ---------- */
 .home-hero {
   display: flex;
@@ -466,67 +442,6 @@
   font-weight: 700;
 }
 
-/* ---------- HomeFooter ---------- */
-.home-footer {
-  padding: var(--space-6) var(--space-4);
-  background: var(--bg-secondary);
-  border-top: 1px solid var(--border-color);
-  color: var(--text-muted);
-}
-
-.home-footer__content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.home-footer__legal {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.home-footer__legal-link {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  text-decoration: underline;
-  padding: var(--space-1);
-}
-
-.home-footer__legal-link:hover {
-  color: var(--text-primary);
-}
-
-.home-footer__promo {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-patient);
-  text-decoration: underline;
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--color-patient);
-  border-radius: var(--radius-md);
-  display: inline-block;
-  transition: all 0.2s ease;
-}
-
-.home-footer__promo:hover {
-  background: var(--color-patient);
-  color: #ffffff;
-  border-color: var(--color-patient);
-}
-
-.home-footer__copyright {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  margin: 0;
-}
-
 /* ---------- Responsive ---------- */
 @media (min-width: 768px) {
   .home-hero__ctas {
@@ -558,7 +473,7 @@
   .home-how__card,
   .home-security__card,
   .home-hero__btn,
-  .home-footer__promo {
+  .home-security__card {
     transition: none !important;
     animation: none !important;
   }

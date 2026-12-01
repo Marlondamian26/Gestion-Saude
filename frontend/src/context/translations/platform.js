@@ -658,12 +658,9 @@ export const platformTranslations = {
           'Recuperação de senha com token de uso único.'
         ]
       },
-      footer: {
-        legalTerms: 'Termos de uso',
-        legalPrivacy: 'Política de privacidade',
-        promo: 'Conheça nossa clínica'
-      },
-      floatingControlsAria: 'Controles da plataforma'
+    },
+    footer: {
+      promo: 'Conheça nossa clínica'
     },
     loginLogoAlt: 'Logotipo Gestao-Saude',
     loginBack: 'Voltar',
@@ -1386,12 +1383,9 @@ export const platformTranslations = {
           'Recuperación de contraseña con token de un solo uso.'
         ]
       },
-      footer: {
-        legalTerms: 'Términos de uso',
-        legalPrivacy: 'Política de privacidad',
-        promo: 'Conoce nuestra clínica'
-      },
-      floatingControlsAria: 'Controles de la plataforma'
+    },
+    footer: {
+      promo: 'Conoce nuestra clínica'
     },
     loginLogoAlt: 'Logotipo Gestao-Saude',
     loginBack: 'Volver',
@@ -2104,12 +2098,9 @@ export const platformTranslations = {
           'Password recovery with single-use token.'
         ]
       },
-      footer: {
-        legalTerms: 'Terms of use',
-        legalPrivacy: 'Privacy policy',
-        promo: 'Visit our clinic'
-      },
-      floatingControlsAria: 'Platform controls'
+    },
+    footer: {
+      promo: 'Visit our clinic'
     },
     loginLogoAlt: 'Gestao-Saude logo',
     loginBack: 'Back',

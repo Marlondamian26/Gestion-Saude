@@ -2,7 +2,7 @@ import React from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { FaHeart, FaCode } from 'react-icons/fa';
-import { APP_NAME, APP_VERSION, PRIVACY_URL, TERMS_URL } from '../config/constants';
+import { APP_NAME, APP_VERSION, PRIVACY_URL, PROMO_URL, TERMS_URL } from '../config/constants';
 
 const Footer = () => {
   const { theme } = useTheme();
@@ -78,6 +78,26 @@ const Footer = () => {
       alignItems: 'center',
       minHeight: '44px',
     },
+    promoLink: {
+      color: 'var(--color-patient)',
+      textDecoration: 'none',
+      border: '1px solid var(--border-color)',
+      padding: '6px 12px',
+      borderRadius: 'var(--radius-md, 6px)',
+      fontSize: '14px',
+      fontWeight: '600',
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: '6px',
+      minHeight: '44px',
+      transition: 'all 0.3s ease',
+      marginLeft: '6px',
+      ':hover': {
+        background: 'var(--bg-tertiary)',
+        borderColor: 'var(--color-patient)',
+        textDecoration: 'none',
+      },
+    },
   };
 
   return (
@@ -97,6 +117,17 @@ const Footer = () => {
             <span aria-hidden="true"> · </span>
             <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" style={styles.legalLink}>
               {t('privacyLink')}
+            </a>
+            <a
+              data-testid="footer-promo-link"
+              href={PROMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={styles.promoLink}
+              aria-label={t('footer.promo')}
+              title={t('footer.promo')}
+            >
+              {t('footer.promo')}
             </a>
           </nav>
         </div>
