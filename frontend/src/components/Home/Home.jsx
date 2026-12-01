@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useLanguage } from '../../context/LanguageContext'
 
-import Footer from '../Footer'
 import HomeHero from './HomeHero'
 import HomeFeatures from './HomeFeatures'
 import HomeRoles from './HomeRoles'
@@ -45,7 +44,6 @@ function Home() {
       <HomeRoles />
       <HomeHowItWorks />
       <HomeSecurity />
-      <Footer />
     </main>
   )
 }

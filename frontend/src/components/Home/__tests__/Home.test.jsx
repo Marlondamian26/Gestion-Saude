@@ -107,18 +107,6 @@ describe('Home — vista pública de presentación', () => {
     });
   });
 
-  it('renderiza el footer general de la plataforma (Footer), no un footer propio de la Home', () => {
-    renderHome();
-    expect(screen.getByText('Conheça nossa clínica')).toBeInTheDocument();
-    expect(document.querySelector('.home-footer')).toBeNull();
-  });
-
-  it('no renderiza el footer específico de la Home (.home-footer)', () => {
-    renderHome();
-    expect(document.querySelector('.home-footer')).toBeNull();
-    expect(document.querySelector('.home-footer__promo')).toBeNull();
-  });
-
   it('renderiza el logo del hero con alt traducido y dimensiones 280x280', () => {
     renderHome();
     const img = screen.getByAltText('Logotipo da plataforma Gestao-Saude');
