@@ -107,12 +107,12 @@ describe('Home — vista pública de presentación', () => {
     });
   });
 
-  it('renderiza el logo del hero con alt traducido y dimensiones 280x280', () => {
+  it('renderiza el logo del hero con alt traducido y dimensiones 300x300', () => {
     renderHome();
     const img = screen.getByAltText('Logotipo da plataforma Gestao-Saude');
     expect(img).toBeInTheDocument();
-    expect(img).toHaveAttribute('width', '280');
-    expect(img).toHaveAttribute('height', '280');
+    expect(img).toHaveAttribute('width', '300');
+    expect(img).toHaveAttribute('height', '300');
   });
 
   it('renderiza el h1 del hero con el título traducido real, no la clave', () => {

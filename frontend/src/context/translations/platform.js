@@ -664,7 +664,9 @@ export const platformTranslations = {
     },
     loginLogoAlt: 'Logotipo Gestao-Saude',
     loginBack: 'Voltar',
-    registroBack: 'Voltar'
+    loginGoHome: 'Ir para o início',
+    registroBack: 'Voltar',
+    registroGoHome: 'Ir para o início'
 
   },
 
@@ -1389,7 +1391,9 @@ export const platformTranslations = {
     },
     loginLogoAlt: 'Logotipo Gestao-Saude',
     loginBack: 'Volver',
-    registroBack: 'Volver'
+    loginGoHome: 'Ir al inicio',
+    registroBack: 'Volver',
+    registroGoHome: 'Ir al inicio'
 
   },
 
@@ -2104,7 +2108,9 @@ export const platformTranslations = {
     },
     loginLogoAlt: 'Gestao-Saude logo',
     loginBack: 'Back',
-    registroBack: 'Back'
+    loginGoHome: 'Go to home',
+    registroBack: 'Back',
+    registroGoHome: 'Go to home'
     },
 
   // Sitio Promocional Translations

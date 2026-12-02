@@ -62,6 +62,16 @@
   --color-patient-surface: #dbeafe;
   --gradient-patient: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%);
 
+  /* Botón secundario azul claro (Login/Registro) - MODO CLARO */
+  --secondary-btn-bg: linear-gradient(180deg, #93c5fd 0%, #60a5fa 100%);
+  --secondary-btn-bg-hover: linear-gradient(180deg, #bfdbfe 0%, #93c5fd 100%);
+  --secondary-btn-border: #3b82f6;
+  --secondary-btn-border-hover: #2563eb;
+  --secondary-btn-text: #0b2545;
+  --secondary-btn-text-hover: #081a33;
+  --secondary-btn-shadow: 0 2px 6px rgba(59, 130, 246, 0.35);
+  --secondary-btn-focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.45);
+
   /* Efectos y animaciones */
   --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --border-radius-sm: 8px;
@@ -232,6 +242,16 @@
   --color-patient-bg: #1e3a8a;
   --color-patient-surface: #1e40af;
   --gradient-patient: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+
+  /* Botón secundario azul claro (Login/Registro) - MODO OSCURO */
+  --secondary-btn-bg: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  --secondary-btn-bg-hover: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+  --secondary-btn-border: #93c5fd;
+  --secondary-btn-border-hover: #bfdbfe;
+  --secondary-btn-text: #eff6ff;
+  --secondary-btn-text-hover: #ffffff;
+  --secondary-btn-shadow: 0 2px 6px rgba(147, 197, 253, 0.35);
+  --secondary-btn-focus-ring: 0 0 0 3px rgba(147, 197, 253, 0.55);
 
   --focus-shadow: rgba(96, 165, 250, 0.3);
   --pulse-color: rgba(96, 165, 250, 0.6);

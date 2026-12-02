@@ -44,6 +44,7 @@ vi.mock('../../context/LanguageContext', () => ({
       errorLoadingUser: 'No se pudo cargar el usuario',
       fixFormErrors: 'Corrige los errores del formulario',
       registroBack: 'Volver',
+      registroGoHome: 'Ir al inicio',
     }[key] || key),
   }),
 }));
@@ -117,7 +118,7 @@ describe('Registro — aceptación legal', () => {
   });
 });
 
-describe('Registro — botón Volver (Home → Registro)', () => {
+describe('Registro — botón Volver / Ir al Home (Home → Registro)', () => {
   beforeEach(() => {
     axiosPost.mockReset();
     cargarUsuario.mockReset().mockResolvedValue({});
@@ -125,25 +126,53 @@ describe('Registro — botón Volver (Home → Registro)', () => {
     localStorage.clear();
   });
 
-  it('no renderiza el botón Volver al llegar directo a /registro', () => {
+  it('renderiza el botón Ir al Home (registro-home-btn) al llegar directo a /registro', () => {
     renderRegistro();
-    expect(screen.queryByRole('button', { name: /Volver/i })).not.toBeInTheDocument();
+    expect(screen.getByTestId('registro-home-btn')).toBeInTheDocument();
+    expect(screen.queryByTestId('registro-back-btn')).not.toBeInTheDocument();
   });
 
-  it('renderiza el botón Volver si se accedió desde la Home (state)', () => {
+  it('renderiza el botón Volver (registro-back-btn) si se accedió desde la Home (state)', () => {
     renderRegistro([{ pathname: '/registro', state: { from: 'home' } }]);
-    expect(screen.getByRole('button', { name: /Volver/i })).toBeInTheDocument();
+    expect(screen.getByTestId('registro-back-btn')).toBeInTheDocument();
+    expect(screen.queryByTestId('registro-home-btn')).not.toBeInTheDocument();
+    expect(screen.getByTestId('registro-back-btn')).toHaveAttribute('aria-label', 'Volver');
   });
 
   it('renderiza el botón Volver si se accedió desde la Home (?from=home)', () => {
     renderRegistro(['/registro?from=home']);
-    expect(screen.getByRole('button', { name: /Volver/i })).toBeInTheDocument();
+    expect(screen.getByTestId('registro-back-btn')).toBeInTheDocument();
+    expect(screen.queryByTestId('registro-home-btn')).not.toBeInTheDocument();
+  });
+
+  it('renderiza el botón Ir al Home (registro-home-btn) si NO se accedió desde la Home', () => {
+    renderRegistro(['/registro']);
+    expect(screen.getByTestId('registro-home-btn')).toBeInTheDocument();
+    expect(screen.queryByTestId('registro-back-btn')).not.toBeInTheDocument();
+    expect(screen.getByTestId('registro-home-btn')).toHaveAttribute('aria-label', 'Ir al inicio');
   });
 
   it('el botón Volver navega a /bienvenida', () => {
     renderRegistro([{ pathname: '/registro', state: { from: 'home' } }]);
-    fireEvent.click(screen.getByRole('button', { name: /Volver/i }));
+    fireEvent.click(screen.getByTestId('registro-back-btn'));
     expect(navigate).toHaveBeenCalledWith('/bienvenida');
+  });
+
+  it('el botón Ir al Home navega a /bienvenida', () => {
+    renderRegistro(['/registro']);
+    fireEvent.click(screen.getByTestId('registro-home-btn'));
+    expect(navigate).toHaveBeenCalledWith('/bienvenida');
+  });
+
+  it('los botones Volver e Ir al Home son mutuamente excluyentes', () => {
+    const { unmount } = renderRegistro([{ pathname: '/registro', state: { from: 'home' } }]);
+    expect(screen.getByTestId('registro-back-btn')).toBeInTheDocument();
+    expect(screen.queryByTestId('registro-home-btn')).not.toBeInTheDocument();
+    unmount();
+
+    renderRegistro(['/registro']);
+    expect(screen.getByTestId('registro-home-btn')).toBeInTheDocument();
+    expect(screen.queryByTestId('registro-back-btn')).not.toBeInTheDocument();
   });
 });
 

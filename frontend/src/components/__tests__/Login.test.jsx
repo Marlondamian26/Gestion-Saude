@@ -42,7 +42,8 @@ vi.mock('../../context/LanguageContext', () => ({
         legalLinksAria: 'Enlaces legales',
         appSlogan: 'Gestion-Saude',
         loginLogoAlt: 'Logotipo Gestao-Saude',
-        loginBack: 'Volver'
+        loginBack: 'Volver',
+        loginGoHome: 'Ir al inicio'
       };
       return map[key] || key;
     }
@@ -112,37 +113,61 @@ describe('Login — regresión accesibilidad y inputs (P0/P1)', () => {
   });
 });
 
-describe('Login — botón Volver y logo (Home → Login)', () => {
+describe('Login — botón Volver / Ir al Home (Home → Login)', () => {
   beforeEach(() => {
     navigateMock.mockClear();
     localStorage.clear();
   });
 
-  it('no renderiza el botón Volver al llegar directo a /login', () => {
+  it('renderiza el botón Ir al Home (login-home-btn) al llegar directo a /login', () => {
     renderLogin(['/login']);
-    expect(screen.queryByRole('button', { name: /Volver/i })).not.toBeInTheDocument();
+    expect(screen.getByTestId('login-home-btn')).toBeInTheDocument();
+    expect(screen.queryByTestId('login-back-btn')).not.toBeInTheDocument();
+    expect(screen.getByTestId('login-home-btn')).toHaveAttribute('aria-label', 'Ir al inicio');
   });
 
-  it('renderiza el botón Volver si se accedió desde la Home (state)', () => {
+  it('renderiza el botón Volver (login-back-btn) si se accedió desde la Home (state)', () => {
     renderLogin([{ pathname: '/login', state: { from: 'home' } }]);
-    expect(screen.getByRole('button', { name: /Volver/i })).toBeInTheDocument();
+    expect(screen.getByTestId('login-back-btn')).toBeInTheDocument();
+    expect(screen.queryByTestId('login-home-btn')).not.toBeInTheDocument();
+    expect(screen.getByTestId('login-back-btn')).toHaveAttribute('aria-label', 'Volver');
   });
 
   it('renderiza el botón Volver si se accedió desde la Home (?from=home)', () => {
     renderLogin(['/login?from=home']);
-    expect(screen.getByRole('button', { name: /Volver/i })).toBeInTheDocument();
+    expect(screen.getByTestId('login-back-btn')).toBeInTheDocument();
+    expect(screen.queryByTestId('login-home-btn')).not.toBeInTheDocument();
   });
 
   it('el botón Volver navega a /bienvenida', () => {
     renderLogin([{ pathname: '/login', state: { from: 'home' } }]);
-    fireEvent.click(screen.getByRole('button', { name: /Volver/i }));
+    fireEvent.click(screen.getByTestId('login-back-btn'));
     expect(navigateMock).toHaveBeenCalledWith('/bienvenida');
   });
 
-  it('renderiza el logo-platform con alt traducido y sin <h1> hardcodeado', () => {
+  it('el botón Ir al Home navega a /bienvenida', () => {
+    renderLogin(['/login']);
+    fireEvent.click(screen.getByTestId('login-home-btn'));
+    expect(navigateMock).toHaveBeenCalledWith('/bienvenida');
+  });
+
+  it('los botones Volver e Ir al Home son mutuamente excluyentes', () => {
+    const { unmount } = renderLogin([{ pathname: '/login', state: { from: 'home' } }]);
+    expect(screen.getByTestId('login-back-btn')).toBeInTheDocument();
+    expect(screen.queryByTestId('login-home-btn')).not.toBeInTheDocument();
+    unmount();
+
+    renderLogin(['/login']);
+    expect(screen.getByTestId('login-home-btn')).toBeInTheDocument();
+    expect(screen.queryByTestId('login-back-btn')).not.toBeInTheDocument();
+  });
+
+  it('renderiza el logo-platform con alt traducido y dimensione 200x200, sin <h1> hardcodeado', () => {
     renderLogin();
     const img = screen.getByAltText('Logotipo Gestao-Saude');
     expect(img).toBeInTheDocument();
+    expect(img).toHaveAttribute('width', '200');
+    expect(img).toHaveAttribute('height', '200');
     expect(img.getAttribute('src')).toContain('logo-platform');
     expect(img.getAttribute('src')).not.toContain('logo2-platform');
     expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument();

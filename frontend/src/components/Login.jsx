@@ -86,23 +86,13 @@ function Login() {
     <div style={styles.container} className="fade-in-up slide-in-bottom">
       <div style={styles.card}>
         <div style={styles.logoContainer}>
-          {cameFromHome && (
-            <button
-              type="button"
-              onClick={() => navigate('/bienvenida')}
-              style={styles.volverButton}
-              aria-label={t('loginBack') || 'Volver'}
-            >
-              ← {t('loginBack') || 'Volver'}
-            </button>
-          )}
           {/* Logo de la plataforma (sustituye el <h1> hardcodeado) */}
           <img
             src={logoPlatform}
             alt={t('loginLogoAlt')}
             className="login__logo"
-            width="180"
-            height="180"
+            width="200"
+            height="200"
             loading="eager"
             decoding="async"
           />
@@ -185,6 +175,31 @@ function Login() {
           >
             {loading ? t('loggingIn') : t('login')}
           </button>
+
+          {/* Botón secundario: Volver o Ir al Home (mutuamente excluyentes) */}
+          <div style={styles.secondaryAction}>
+            {cameFromHome ? (
+              <button
+                type="button"
+                onClick={() => navigate('/bienvenida')}
+                style={styles.secondaryBtn}
+                aria-label={t('loginBack')}
+                data-testid="login-back-btn"
+              >
+                ← {t('loginBack')}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => navigate('/bienvenida')}
+                style={styles.secondaryBtn}
+                aria-label={t('loginGoHome')}
+                data-testid="login-home-btn"
+              >
+                {t('loginGoHome')}
+              </button>
+            )}
+          </div>
         </form>
 
         <div style={styles.registerContainer}>
@@ -233,25 +248,6 @@ const styles = {
     textAlign: 'center',
     marginBottom: '30px',
     position: 'relative'
-  },
-  volverButton: {
-    position: 'absolute',
-    top: '8px',
-    left: '8px',
-    zIndex: 10,
-    border: '1px solid var(--border-color)',
-    backgroundColor: 'var(--bg-secondary)',
-    color: 'var(--text-primary)',
-    padding: '6px 10px',
-    fontSize: '14px',
-    fontWeight: 600,
-    borderRadius: '6px',
-    cursor: 'pointer',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '6px',
-    minHeight: '44px',
-    transition: 'all 0.2s ease'
   },
   subtitle: {
     color: 'var(--text-secondary)',
@@ -356,6 +352,25 @@ const styles = {
   buttonDisabled: {
     backgroundColor: 'var(--text-muted)',
     cursor: 'not-allowed'
+  },
+  secondaryAction: {
+    marginTop: '10px',
+    minHeight: '52px',
+    display: 'flex',
+    justifyContent: 'center'
+  },
+  secondaryBtn: {
+    width: '100%',
+    padding: '14px',
+    fontSize: '16px',
+    fontWeight: '600',
+    borderRadius: '10px',
+    cursor: 'pointer',
+    transition: 'all 0.3s',
+    boxShadow: 'var(--secondary-btn-shadow)',
+    border: '2px solid var(--secondary-btn-border)',
+    background: 'var(--secondary-btn-bg)',
+    color: 'var(--secondary-btn-text)'
   },
   demoButton: {
     backgroundColor: 'var(--color-admin)',

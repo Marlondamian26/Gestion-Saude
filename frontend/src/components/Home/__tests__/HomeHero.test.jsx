@@ -51,11 +51,11 @@ describe('HomeHero', () => {
     expect(screen.getByRole('button', { name: /Criar conta/ })).toBeInTheDocument();
   });
 
-  it('renderiza el logo del hero con alt traducido y dimensiones 280x280', () => {
+  it('renderiza el logo del hero con alt traducido y dimensiones 300x300', () => {
     renderHero();
     const img = screen.getByAltText('Logotipo da plataforma Gestao-Saude');
-    expect(img).toHaveAttribute('width', '280');
-    expect(img).toHaveAttribute('height', '280');
+    expect(img).toHaveAttribute('width', '300');
+    expect(img).toHaveAttribute('height', '300');
     expect(img).toHaveAttribute('loading', 'eager');
     expect(img).toHaveAttribute('decoding', 'async');
   });

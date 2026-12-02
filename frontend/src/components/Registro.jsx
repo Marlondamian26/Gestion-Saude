@@ -305,16 +305,6 @@ function Registro() {
   return (
     <div style={styles.container} className="fade-in-scale slide-in-top">
       <div style={styles.card}>
-        {cameFromHome && (
-          <button
-            type="button"
-            onClick={() => navigate('/bienvenida')}
-            style={styles.volverButton}
-            aria-label={t('registroBack') || 'Volver'}
-          >
-            ← {t('registroBack') || 'Volver'}
-          </button>
-        )}
         {/* Logo y título */}
         <div style={styles.header}>
           <FaUserPlus style={styles.headerIcon} />
@@ -594,6 +584,31 @@ function Registro() {
             )}
           </button>
 
+          {/* Botón secundario: Volver o Ir al Home (mutuamente excluyentes) */}
+          <div style={styles.secondaryAction}>
+            {cameFromHome ? (
+              <button
+                type="button"
+                onClick={() => navigate('/bienvenida')}
+                style={styles.secondaryBtn}
+                aria-label={t('registroBack')}
+                data-testid="registro-back-btn"
+              >
+                ← {t('registroBack')}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => navigate('/bienvenida')}
+                style={styles.secondaryBtn}
+                aria-label={t('registroGoHome')}
+                data-testid="registro-home-btn"
+              >
+                {t('registroGoHome')}
+              </button>
+            )}
+          </div>
+
           {/* Botón de demo (solo desarrollo) */}
           {import.meta.env.DEV && !loading && (
             <button 
@@ -651,25 +666,6 @@ const styles = {
     fontSize: '48px',
     color: 'var(--color-patient)',
     marginBottom: '10px'
-  },
-  volverButton: {
-    position: 'absolute',
-    top: '8px',
-    left: '8px',
-    zIndex: 10,
-    border: '1px solid var(--border-color)',
-    backgroundColor: 'var(--bg-secondary)',
-    color: 'var(--text-primary)',
-    padding: '6px 10px',
-    fontSize: '14px',
-    fontWeight: 600,
-    borderRadius: '6px',
-    cursor: 'pointer',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '6px',
-    minHeight: '44px',
-    transition: 'all 0.2s ease'
   },
   title: {
     color: 'var(--text-primary)',
@@ -856,6 +852,25 @@ const styles = {
       backgroundColor: 'var(--text-muted)',
       transform: 'none'
     }
+  },
+  secondaryAction: {
+    marginTop: '10px',
+    minHeight: '52px',
+    display: 'flex',
+    justifyContent: 'center'
+  },
+  secondaryBtn: {
+    width: '100%',
+    padding: '14px',
+    fontSize: '16px',
+    fontWeight: '600',
+    borderRadius: '10px',
+    cursor: 'pointer',
+    transition: 'all 0.3s',
+    boxShadow: 'var(--secondary-btn-shadow)',
+    border: '2px solid var(--secondary-btn-border)',
+    background: 'var(--secondary-btn-bg)',
+    color: 'var(--secondary-btn-text)'
   },
   demoButton: {
     backgroundColor: 'var(--color-admin)',
