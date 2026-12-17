@@ -4,8 +4,7 @@ import { PRIVACY_URL, TERMS_URL } from '../config/constants'
 import { useAuth } from '../context/AuthContext'
 import { useLanguage } from '../context/LanguageContext'
 
-// TODO(logo): extensión confirmada en disco → .jpn
-import logoPlatform from '../assets/logo-platform.jpn.png'
+import logoPlatform from '../assets/logo-platform.png'
 
 function Login() {
   const { t } = useLanguage()

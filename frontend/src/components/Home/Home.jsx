@@ -9,8 +9,7 @@ import HomeRoles from './HomeRoles'
 import HomeHowItWorks from './HomeHowItWorks'
 import HomeSecurity from './HomeSecurity'
 
-// TODO(logo): extensión confirmada en disco → .jpn
-import logoPlatform from '../../assets/logo-platform.jpn.png'
+import logoPlatform from '../../assets/logo-platform.png'
 
 export const HOME_PATH = '/bienvenida'
 

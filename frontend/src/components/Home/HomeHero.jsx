@@ -3,8 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useInView } from '../../hooks/useInView'
 
-// TODO(logo): confirmar extensión real (.jpg vs .jpn)
-import logoPlatform from '../../assets/logo-platform.jpn.png'
+import logoPlatform from '../../assets/logo-platform.png'
 
 function HomeHero() {
   const { t } = useLanguage()
@@ -25,7 +24,6 @@ function HomeHero() {
     <section className={`home-hero ${heroRef ? 'home-hero--inview' : ''}`} aria-labelledby="home-hero-title">
       <div className="home-hero__content">
         <div className="home-hero__logo">
-          {/* TODO(logo): confirmar extensión real (.jpg vs .jpn) */}
           <img
             src={logoPlatform}
             alt={t('home.logoAlt')}
