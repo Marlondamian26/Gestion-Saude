@@ -393,14 +393,24 @@ class SitioImagenSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(str(e))
         return value
 
-    def create(self, validated_data):
-        """Optimiza la imagen al crear."""
+    def _optimizar_imagen(self, validated_data, tipo=None):
         from usuarios.image_utils import optimizar_imagen
+
         imagen = validated_data.get('imagen')
         if imagen:
-            target = (1920, 1080) if validated_data.get('tipo') == 'hero' else (1200, 800)
+            tipo_final = tipo or validated_data.get('tipo', 'galeria')
+            target = (1920, 1080) if tipo_final == 'hero' else (1200, 800)
             validated_data['imagen'] = optimizar_imagen(imagen, target_size=target)
+
+    def create(self, validated_data):
+        """Optimiza la imagen al crear."""
+        self._optimizar_imagen(validated_data)
         return super().create(validated_data)
+
+    def update(self, instance, validated_data):
+        """Optimiza una imagen nueva también al actualizar."""
+        self._optimizar_imagen(validated_data, tipo=validated_data.get('tipo', instance.tipo))
+        return super().update(instance, validated_data)
 
 
 # =============================================================================

@@ -15,17 +15,22 @@
 | `RESEND_API_KEY` | ❌ | — | Proveedor email Resend (requiere aprobación en prod) |
 | `SENTRY_DSN` | ❌ | — | Sentry backend |
 | `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` / `TWILIO_WHATSAPP_NUMBER` | ❌ | — | WhatsApp/SMS |
-| `MEDIA_STORAGE` | ✅ (prod) | `filesystem` | `filesystem` local o `s3` (Supabase Storage) |
+| `MEDIA_STORAGE` | ✅ (prod) | `filesystem` | `filesystem`, `s3` (Supabase Storage) o `cloudinary` |
 | `SUPABASE_STORAGE_BUCKET` | ✅ con `s3` | `gestion-saude-media` | Bucket privado de Supabase Storage |
 | `SUPABASE_S3_ENDPOINT` / `SUPABASE_S3_ACCESS_KEY` / `SUPABASE_S3_SECRET_KEY` | ✅ con `s3` | — | Credenciales S3 de Supabase (solo backend) |
+| `CLOUDINARY_URL` | Alternativa | — | URL única compatible con Cloudinary; admite también las tres variables individuales |
+| `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | ✅ con `cloudinary` | — | Credenciales individuales de Cloudinary (usar URL o las tres; nunca hardcodearlas) |
 | `SUPABASE_S3_REGION` | ❌ con `s3` | `us-east-1` | Región S3 |
 | `TERMS_VERSION` | ❌ | `2026-11` | Versión de términos aceptada |
 | `RENDER_GIT_COMMIT` | ❌ | `local-dev` | Commit para versión en health check |
 
 ### Almacenamiento de imágenes
 - Desarrollo local: `MEDIA_STORAGE=filesystem`, archivos en `backend/media/`.
-- Producción en Render: `MEDIA_STORAGE=s3` con credenciales de Supabase Storage. Las URLs de medios se firman y expiran en 7 días.
-- Migración de archivos existentes: `python manage.py migrate_media_to_s3 --dry-run` (listado) / `--apply` (copia y actualiza referencias; no borra originales).
+- Producción actual: `MEDIA_STORAGE=s3` con credenciales de Supabase Storage. Las URLs de medios se firman y expiran en 7 días.
+- Cloudinary opcional: cambiar `MEDIA_STORAGE=cloudinary` y configurar `CLOUDINARY_URL` o las tres variables `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` y `CLOUDINARY_API_SECRET`.
+- Migración S3 existente: `python manage.py migrate_media_to_s3 --dry-run` / `--apply`.
+- Migración Cloudinary: `python manage.py migrate_media_to_cloudinary --dry-run` / `--apply --model all`.
+- Ejecutar primero con `--dry-run` y conservar los archivos originales hasta verificar las URLs remotas.
 
 ### Frontend (`.env` en `frontend/`)
 | Variable | Obligatoria | Descripción |
@@ -117,6 +122,7 @@ Requiere `seed_e2e` para poblar datos de prueba (solo CI/DEBUG).
 | `seed_e2e` | usuarios | Seed para tests E2E (solo CI/DEBUG). |
 | `optimizar_imagenes` | usuarios | Optimización por lote de imágenes (dry-run por defecto, `--apply`). |
 | `migrate_media_to_s3` | usuarios | Migración de media de filesystem a S3/Supabase Storage. |
+| `migrate_media_to_cloudinary` | usuarios | Migración de media local a Cloudinary (dry-run por defecto). |
 | `backup_db` | core | Copia de seguridad de la base de datos con django-dbbackup. |
 
 ## Logging estructurado y observabilidad

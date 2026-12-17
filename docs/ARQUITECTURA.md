@@ -61,7 +61,8 @@ Mis_proyectos/
 | Caché / Rate limit | Redis + django-redis | 8.1.0 / 7.0.0 | Caché compartida, rate limiting, sesiones SSE |
 | Colas (tareas) | Celery | 5.5.3 | Tareas en segundo plano (recordatorios de citas) |
 | Servidor WSGI | Gunicorn | 25.1.0 | Servidor de producción para Django (Render) |
-| Archivos estáticos | WhiteNoise | 6.7.0 | Servir static/media en producción |
+| Archivos estáticos | WhiteNoise | 6.7.0 | Servir archivos estáticos en producción |
+| Media remota | Supabase S3 / Cloudinary | — | Avatares e imágenes del sitio; Cloudinary se activa con `MEDIA_STORAGE=cloudinary` |
 | Almacenamiento S3 | django-storages[s3] + boto3 | 1.14.6 / 1.43.123 | Supabase Storage (S3-compatible) para media en prod |
 | Email transaccional | django-anymail[resend] | 11.1 | Proveedor Resend (opcional) |
 | Reintentos de email | tenacity | 9.0.0 | Reintentos exponenciales en envío de email |

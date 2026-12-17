@@ -12,7 +12,7 @@ from usuarios.models import SitioImagen, Usuario
 
 
 class Command(BaseCommand):
-    help = 'Migra media de MEDIA_ROOT a Supabase Storage (dry-run por defecto)'
+    help = 'Migra media de MEDIA_ROOT a S3/Supabase o Cloudinary (dry-run por defecto)'
 
     def add_arguments(self, parser):
         mode = parser.add_mutually_exclusive_group()
@@ -32,13 +32,20 @@ class Command(BaseCommand):
             default='all',
             help='Limitar la migración a fotos de usuario o imágenes del sitio',
         )
+        parser.add_argument(
+            '--destination',
+            choices=['s3', 'cloudinary'],
+            default='s3',
+            help='Destino configurado por MEDIA_STORAGE (por compatibilidad: s3)',
+        )
 
     def handle(self, *args, **options):
         apply = options['apply']
-        if apply and settings.MEDIA_STORAGE != 's3':
+        destination = options['destination']
+        if apply and settings.MEDIA_STORAGE != destination:
             raise CommandError(
-                'Para aplicar la migración, configura MEDIA_STORAGE=s3 y las '
-                'credenciales de Supabase Storage.'
+                f'Para aplicar la migración, configura MEDIA_STORAGE={destination} '
+                'y sus credenciales antes de ejecutar el comando.'
             )
 
         source_storage = FileSystemStorage(location=settings.MEDIA_ROOT)

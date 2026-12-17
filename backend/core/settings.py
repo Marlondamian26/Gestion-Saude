@@ -60,8 +60,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 TERMS_VERSION = os.environ.get('TERMS_VERSION', '2026-11')
 MEDIA_STORAGE = os.environ.get('MEDIA_STORAGE', 'filesystem').strip().lower()
-if MEDIA_STORAGE not in {'filesystem', 's3'}:
-    raise ImproperlyConfigured("MEDIA_STORAGE debe ser 'filesystem' o 's3'.")
+if MEDIA_STORAGE not in {'filesystem', 's3', 'cloudinary'}:
+    raise ImproperlyConfigured("MEDIA_STORAGE debe ser 'filesystem', 's3' o 'cloudinary'.")
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get('SECRET_KEY')
@@ -321,6 +321,42 @@ if MEDIA_STORAGE == 's3':
             'file_overwrite': False,
             'object_parameters': {'CacheControl': 'max-age=86400'},
         },
+    }
+
+elif MEDIA_STORAGE == 'cloudinary':
+    CLOUDINARY_URL = os.environ.get('CLOUDINARY_URL', '')
+    CLOUDINARY_CLOUD_NAME = os.environ.get('CLOUDINARY_CLOUD_NAME')
+    CLOUDINARY_API_KEY = os.environ.get('CLOUDINARY_API_KEY')
+    CLOUDINARY_API_SECRET = os.environ.get('CLOUDINARY_API_SECRET')
+
+    if CLOUDINARY_URL:
+        missing_cloudinary_settings = []
+    else:
+        missing_cloudinary_settings = [
+            name for name, value in (
+                ('CLOUDINARY_CLOUD_NAME', CLOUDINARY_CLOUD_NAME),
+                ('CLOUDINARY_API_KEY', CLOUDINARY_API_KEY),
+                ('CLOUDINARY_API_SECRET', CLOUDINARY_API_SECRET),
+            )
+            if not value
+        ]
+
+    if missing_cloudinary_settings:
+        raise ImproperlyConfigured(
+            'MEDIA_STORAGE=cloudinary requiere: '
+            + ', '.join(missing_cloudinary_settings)
+            + ' (o CLOUDINARY_URL).'
+        )
+
+    try:
+        import cloudinary  # noqa: F401
+    except ImportError as exc:
+        raise ImproperlyConfigured(
+            'MEDIA_STORAGE=cloudinary requiere instalar cloudinary.'
+        ) from exc
+
+    STORAGES['default'] = {
+        'BACKEND': 'core.cloudinary_storage.CloudinaryStorage',
     }
 
 

@@ -39,6 +39,10 @@ class TestStorageConfig(SimpleTestCase):
             'AWS_SECRET_ACCESS_KEY',
             'AWS_STORAGE_BUCKET_NAME',
             'AWS_S3_ENDPOINT_URL',
+            'CLOUDINARY_URL',
+            'CLOUDINARY_CLOUD_NAME',
+            'CLOUDINARY_API_KEY',
+            'CLOUDINARY_API_SECRET',
         ):
             env.pop(key, None)
         env.update({
@@ -103,6 +107,88 @@ class TestStorageConfig(SimpleTestCase):
         self.assertIn('ImproperlyConfigured', result.stderr)
         self.assertIn('SUPABASE_S3_ACCESS_KEY', result.stderr)
         self.assertNotIn('test-secret-key', result.stderr)
+
+    def test_storage_cloudinary_sin_credenciales_falla(self):
+        result = self.run_settings_probe(
+            DEBUG='False',
+            MEDIA_STORAGE='cloudinary',
+        )
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('ImproperlyConfigured', result.stderr)
+        self.assertIn('CLOUDINARY_CLOUD_NAME', result.stderr)
+
+    def test_storage_cloudinary_con_vars(self):
+        result = self.run_settings_probe(
+            MEDIA_STORAGE='cloudinary',
+            CLOUDINARY_CLOUD_NAME='test-cloud',
+            CLOUDINARY_API_KEY='test-key',
+            CLOUDINARY_API_SECRET='test-secret',
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        configuration = json.loads(result.stdout)
+        self.assertEqual(configuration['media_storage'], 'cloudinary')
+        self.assertEqual(
+            configuration['default_backend'],
+            'core.cloudinary_storage.CloudinaryStorage',
+        )
+
+    def test_cloudinary_public_id_no_duplica_folder(self):
+        from core.cloudinary_storage import CloudinaryStorage
+
+        storage = CloudinaryStorage()
+        self.assertEqual(
+            storage._public_id('gestion-saude/test/check.png'),
+            'gestion-saude/test/check',
+        )
+        self.assertEqual(
+            storage._public_id('perfiles/check.png'),
+            'gestion-saude/perfiles/check',
+        )
+
+    def test_media_url_cloudinary_es_cdn(self):
+        result = self.run_settings_probe(
+            MEDIA_STORAGE='cloudinary',
+            CLOUDINARY_CLOUD_NAME='test-cloud',
+            CLOUDINARY_API_KEY='test-key',
+            CLOUDINARY_API_SECRET='test-secret',
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        env = os.environ.copy()
+        env.update({
+            'DJANGO_SETTINGS_MODULE': 'test_settings',
+            'DEBUG': 'True',
+            'SECRET_KEY': 'storage-test-key',
+            'ALLOWED_HOSTS': 'localhost,127.0.0.1,testserver',
+            'REDIS_URL': '',
+            'MEDIA_STORAGE': 'cloudinary',
+            'CLOUDINARY_CLOUD_NAME': 'test-cloud',
+            'CLOUDINARY_API_KEY': 'test-key',
+            'CLOUDINARY_API_SECRET': 'test-secret',
+        })
+        url_probe = subprocess.run(
+            [
+                sys.executable,
+                '-c',
+                'import django; django.setup(); '
+                'from django.core.files.storage import default_storage; '
+                'print(default_storage.url("perfiles/test.webp"))',
+            ],
+            cwd=BACKEND_DIR,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(url_probe.returncode, 0, url_probe.stderr)
+        url = urlparse(url_probe.stdout.strip())
+        self.assertEqual(url.scheme, 'https')
+        self.assertEqual(url.netloc, 'res.cloudinary.com')
+        self.assertIn('/test-cloud/image/upload/', url.path)
+        self.assertIn('gestion-saude/perfiles/test.webp', url.path)
 
     def test_media_url_devuelve_url_firmada_s3(self):
         result = self.run_settings_probe(

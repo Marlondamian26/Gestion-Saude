@@ -395,6 +395,14 @@ class Cita(models.Model):
         return f"{self.paciente} con {self.doctor} - {self.fecha} {self.hora}"
 
 
+def sitio_imagen_upload_to(instance, filename):
+    if instance.tipo == 'hero':
+        return f"sitio/hero/{filename}"
+    if instance.tipo == 'carousel':
+        return f"sitio/carousel/{filename}"
+    return f"sitio/galeria/{filename}"
+
+
 class SitioImagen(models.Model):
     """
     Imágenes para el sitio promocional (carrusel, hero, etc.)
@@ -407,7 +415,7 @@ class SitioImagen(models.Model):
     
     titulo = models.CharField(max_length=500, blank=True, verbose_name='Título')
     descripcion = models.TextField(blank=True, verbose_name='Descripción')
-    imagen = models.ImageField(upload_to='', verbose_name='Archivo de imagen')
+    imagen = models.ImageField(upload_to=sitio_imagen_upload_to, verbose_name='Archivo de imagen')
     tipo = models.CharField(max_length=20, choices=TIPO_IMAGEN, default='carousel')
     orden = models.IntegerField(default=0, verbose_name='Orden de visualización')
     activo = models.BooleanField(default=True, verbose_name='Activo')
