@@ -101,6 +101,11 @@ if REDIS_URL:
             'LOCATION': REDIS_URL,
             'OPTIONS': {
                 'CLIENT_CLASS': 'django_redis.client.DefaultClient',
+                'SOCKET_CONNECT_TIMEOUT': 2,
+                'SOCKET_TIMEOUT': 2,
+                'CONNECTION_POOL_KWARGS': {
+                    'retry_on_timeout': True,
+                },
             },
             'KEY_PREFIX': 'gestion-saude',
             'TIMEOUT': 300,

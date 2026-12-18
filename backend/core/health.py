@@ -23,14 +23,18 @@ HEALTH_RATE_WINDOW = 60  # seconds
 
 
 def _is_rate_limited(ip_address):
-    """Simple rate limiter usando Redis cache."""
-    key = f"health_ratelimit:{ip_address}"
-    current = cache.get(key, 0)
-    if current >= HEALTH_RATE_LIMIT:
-        return True
-    cache.add(key, 0, timeout=HEALTH_RATE_WINDOW)
-    cache.incr(key)
-    return False
+    """Simple rate limiter usando Redis/cache sin bloquear el health check."""
+    try:
+        key = f"health_ratelimit:{ip_address}"
+        current = cache.get(key, 0)
+        if current >= HEALTH_RATE_LIMIT:
+            return True
+        cache.add(key, 0, timeout=HEALTH_RATE_WINDOW)
+        cache.incr(key)
+        return False
+    except Exception as e:
+        logger.warning("Health rate limiter unavailable: %s", type(e).__name__)
+        return False
 
 
 def _get_client_ip(request):
