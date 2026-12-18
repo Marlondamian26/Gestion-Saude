@@ -7,6 +7,7 @@ import Carousel from './Carousel';
 import Hero from './Hero';
 import Servicios from './Servicios';
 import SobreNosotros from './SobreNosotros';
+import Galeria from './Galeria';
 import Testimonios from './Testimonios';
 import Contacto from './Contacto';
 import CTA from './CTA';
@@ -37,6 +38,7 @@ function LandingWrapper() {
 
         <Servicios />
         <SobreNosotros />
+        <Galeria />
         <Testimonios />
         <Contacto />
         <CTA />

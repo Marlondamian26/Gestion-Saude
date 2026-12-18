@@ -123,6 +123,10 @@ export const promoTranslations = {
     carouselImageAlt: 'Galeria de imagens do consultório médico',
     // Carousel
     carouselSectionLabel: 'Galeria de imagenes',
+    galleryEyebrow: 'Nosso espaço',
+    galleryTitle: 'Um olhar sobre a clínica',
+    gallerySubtitle: 'Conheça o ambiente preparado para cuidar de si.',
+    galleryImageAlt: 'Imagem da clínica',
     ariaNavPrev: 'Slide anterior',
     ariaNavNext: 'Proximo slide',
     ariaSlideLabel: 'Slide',
@@ -394,6 +398,10 @@ export const promoTranslations = {
 
     // Carousel
     carouselSectionLabel: 'Galeria de imagenes',
+    galleryEyebrow: 'Nuestro espacio',
+    galleryTitle: 'Un vistazo a la clínica',
+    gallerySubtitle: 'Conoce el espacio que preparamos para cuidar de ti.',
+    galleryImageAlt: 'Imagen de la clínica',
     ariaNavPrev: 'Diapositiva anterior',
     ariaNavNext: 'Diapositiva siguiente',
     ariaSlideLabel: 'Diapositiva',
@@ -663,6 +671,10 @@ export const promoTranslations = {
 
     // Carousel
     carouselSectionLabel: 'Image gallery',
+    galleryEyebrow: 'Our space',
+    galleryTitle: 'A look inside the clinic',
+    gallerySubtitle: 'Discover the welcoming space prepared for your care.',
+    galleryImageAlt: 'Clinic image',
     ariaNavPrev: 'Previous slide',
     ariaNavNext: 'Next slide',
     ariaSlideLabel: 'Slide',

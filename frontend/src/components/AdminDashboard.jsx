@@ -947,7 +947,7 @@ function AdminDashboard() {
         formDataObj.append('titulo', formData.titulo || '')
         formDataObj.append('descripcion', formData.descripcion || '')
         formDataObj.append('tipo', formData.tipo_imagen || 'carousel')
-        formDataObj.append('orden', formData.orden || 0)
+        formDataObj.append('orden', formData.tipo_imagen === 'hero' ? 0 : (formData.orden || 0))
         formDataObj.append('activo', formData.activo)
         if (formData.imagenFile) {
           formDataObj.append('imagen', formData.imagenFile)
@@ -1155,7 +1155,7 @@ function AdminDashboard() {
         formDataObj.append('titulo', formData.titulo || '')
         formDataObj.append('descripcion', formData.descripcion || '')
         formDataObj.append('tipo', formData.tipo_imagen || 'carousel')
-        formDataObj.append('orden', formData.orden || 0)
+        formDataObj.append('orden', formData.tipo_imagen === 'hero' ? 0 : (formData.orden || 0))
         formDataObj.append('activo', formData.activo)
         if (formData.imagenFile) {
           formDataObj.append('imagen', formData.imagenFile)
@@ -3208,18 +3208,20 @@ function AdminDashboard() {
                     </select>
                   </div>
                   
-                  <div style={styles.formGroup}>
-                    <label style={styles.label}>{t('displayOrder')}</label>
-                    <input
-                      type='number'
-                      name='orden'
-                      value={formData.orden || 0}
-                      onChange={handleInputChange}
-                      disabled={modalMode === 'view'}
-                      style={styles.input}
-                      min='0'
-                    />
-                  </div>
+                  {formData.tipo_imagen !== 'hero' && (
+                    <div style={styles.formGroup}>
+                      <label style={styles.label}>{t('displayOrder')}</label>
+                      <input
+                        type='number'
+                        name='orden'
+                        value={formData.orden || 0}
+                        onChange={handleInputChange}
+                        disabled={modalMode === 'view'}
+                        style={styles.input}
+                        min='0'
+                      />
+                    </div>
+                  )}
                   
                   <div style={styles.formGroup}>
                     <label style={styles.label}>{t('imageFile')} {modalMode === 'create' && '*'}</label>
