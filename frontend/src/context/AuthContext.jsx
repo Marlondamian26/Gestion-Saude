@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import axiosInstance from '../services/auth';
 import { wakeUpBackend } from '../utils/apiUtils';
 
@@ -95,7 +95,7 @@ export const AuthProvider = ({ children }) => {
   // Helper to get current token
   const getToken = () => localStorage.getItem('access_token');
 
-  const logout = () => {
+  const logout = useCallback(() => {
     try {
       localStorage.removeItem('access_token');
       localStorage.removeItem('refresh_token');
@@ -105,7 +105,7 @@ export const AuthProvider = ({ children }) => {
     }
     document.documentElement.removeAttribute('data-role');
     setUser(null);
-  };
+  }, []);
 
   return (
     <AuthContext.Provider value={{ user, loading, login, logout, cargarUsuario, getToken }}>

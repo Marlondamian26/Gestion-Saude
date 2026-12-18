@@ -3,6 +3,7 @@ import axiosInstance from '../services/auth'
 import { useNavigate } from 'react-router-dom'
 import { useNotificaciones } from '../context/NotificacionesContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useAuth } from '../context/AuthContext';
 import ChatIA from './ChatIA';
 import ReminderCards from './ReminderCards';
 
@@ -21,6 +22,7 @@ function Dashboard() {
   const [citasList, setCitasList] = useState([])
   const navigate = useNavigate()
   const { noLeidas } = useNotificaciones();
+  const { logout } = useAuth();
   useEffect(() => {
     const fetchData = async () => {
       const token = localStorage.getItem('access_token')
@@ -51,8 +53,7 @@ function Dashboard() {
           console.error('Status:', err.response.status)
           
           if (err.response.status === 401) {
-            localStorage.removeItem('access_token')
-            localStorage.removeItem('refresh_token')
+            logout()
             setError(t('sessionExpired'))
             setTimeout(() => navigate('/login'), 2000)
           } else {
@@ -71,7 +72,7 @@ function Dashboard() {
     }
 
     fetchData()
-  }, [navigate])
+  }, [navigate, logout])
 
   // Cargar datos adicionales según el rol
   const loadAdditionalData = async () => {
@@ -117,10 +118,13 @@ function Dashboard() {
   }
 
   const handleLogout = () => {
-    localStorage.removeItem('access_token')
-    localStorage.removeItem('refresh_token')
+    logout()
     // limpiar recordatorios de sesión
-    try { sessionStorage.removeItem('dismissedReminders') } catch(e){}
+    try {
+      sessionStorage.removeItem('dismissedReminders')
+    } catch (error) {
+      console.warn('No se pudieron limpiar los recordatorios de sesión:', error)
+    }
     setUser(null)
     navigate('/login')
   }
